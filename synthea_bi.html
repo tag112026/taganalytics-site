@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synthea BI | TAG Analytics</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="Images/favicon.png">
+
+    <style>
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            color: #1f2937;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: white;
+           /* border: 3px solid red;*/
+        }
+
+        .logo {
+            width: 400px;
+            max-width: 80%;
+            height: auto;
+            margin-bottom: 5px;
+          /*  border: 3px solid red;*/
+        }
+
+        h1 {
+            color: #0A3D69;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #0A3D69;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding-bottom: 0px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 10px 25px 25px 25px;
+            margin-bottom: 25px;
+            margin-top: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+
+            .card h2 {
+                margin-top: 0px;
+                margin-bottom: 15px;
+            }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+        }
+
+            .two-column .card {
+                text-align: center;
+            }
+
+        .semantic-model ul {
+            display: inline-block;
+            text-align: left;
+        }
+
+        .dimension-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .architecture {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            text-align: center;
+            font-weight: bold;
+        }
+
+            .architecture div {
+                background: #eef4f8;
+                padding: 15px;
+                border-radius: 8px;
+                min-width: 140px;
+            }
+
+        .report-placeholder {
+            border: 3px dashed #00B294;
+            border-radius: 10px;
+            background: white;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00B294;
+            font-size: 1.2rem;
+        }
+
+        .video-links a {
+            display: block;
+            text-decoration: none;
+            color: #0A3D69;
+            margin-bottom: 10px;
+        }
+
+            .video-links a:hover {
+                color: #00B294;
+            }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 15px;
+        }
+
+        .kpi-card {
+            background: #eef4f8;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2px;
+        }
+
+        .home-link {
+            color: #00B294;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav {
+            background: #0A1633;
+            padding: 14px;
+            text-align: center;
+        }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin: 0 20px;
+                font-weight: 600;
+            }
+
+                nav a:hover {
+                    color: #00B294;
+            }
+
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="Images/Logo.jpg"
+             alt="TAG Analytics Logo"
+             class="logo">
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="synthea_bi.html">Analytical Samples</a>
+            <a href="assessment.html">Request Assessment</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <h1>Synthea Healthcare Analytics</h1>
+
+        <p>
+            Analytics Sandbox Demonstration
+        </p>
+
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <!-- Your comment here 11-20-26 -->
+            <!--
+
+        <a href="index.html" class="home-link">
+            ← Back to TAG Analytics
+        </a>
+
+            -->
+            <h2>Business Challenge</h2>
+
+            <p>
+                Healthcare organizations require visibility into patient
+                populations, chronic conditions, healthcare utilization,
+                provider performance, and operational efficiency.
+            </p>
+
+            <p>
+                This solution uses synthetic Synthea healthcare data to demonstrate modern business intelligence,
+                semantic modeling, and analytics architecture.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Interactive Report</h2>
+
+
+            <iframe title="Synthea Metrics"
+                    width="1140"
+                    height="541.25"
+                    src="https://app.powerbi.com/reportEmbed?reportId=144d0a1e-9dbe-4a1a-b0f8-ca91d31ab0c0&appId=5091bd65-bc2f-4e6f-af69-73329a4fe861&autoAuth=true&ctid=d4cfe459-d572-4ca2-abd9-1e8d144dcc9f"
+                    frameborder="0"
+                    allowFullScreen="true">
+            </iframe>
+
+
+        </div>
+
+        <div class="card">
+
+            <h2>Architecture Flow</h2>
+
+            <div class="architecture">
+
+                <div>Synthea Data</div>
+
+                <div>CSV files</div>
+
+                <div>Power Query (M)</div>
+
+                <div>Semantic Model</div>
+
+                <div>Power BI</div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Analytics Features</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    Patient Demographics
+                </div>
+
+                <div class="kpi-card">
+                    Provider Analytics
+                </div>
+
+                <div class="kpi-card">
+                    Chronic Conditions
+                </div>
+
+                <div class="kpi-card">
+                    Encounter Trends
+                </div>
+
+                <div class="kpi-card">
+                    Geographic Analysis
+                </div>
+
+                <div class="kpi-card">
+                    Time Intelligence
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="two-column">
+
+            <div class="card">
+                <h2>Quick Learning Videos</h2>
+
+                <div class="video-links">
+
+                    <a href="#">
+                        ▶ How to Drill Down
+                    </a>
+
+                    <a href="#">
+                        ▶ How to Drill Through
+                    </a>
+
+                    <a href="#">
+                        ▶ Provider Analysis Walkthrough
+                    </a>
+
+                    <a href="#">
+                        ▶ Time Intelligence Demo
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Semantic Model</h2>
+
+                <p>
+
+                    Star schema designed around:
+
+                </p>
+
+                <div class="dimension-list">
+                    <div>Patients</div>
+                    <div>Providers</div>
+                    <div>Encounters</div>
+                    <div>Conditions</div>
+                    <div>Procedures</div>
+                    <div>Calendar</div>
+                    <div>Geography</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<footer>
+    <p>© 2026 TAG Analytics</p>
+</footer>
+
+</body>
+
+</html>

@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAG Analytics | Built for Real Decisions</title>
+    <title>Real Decisions | TAG Analytics</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="Images/favicon.png">
 
     <style>
         body {
@@ -17,24 +21,26 @@
         header {
             background: white;
             text-align: center;
-            /*border: 3px solid red;*/
+            padding: 25px;
+            /*border: 3px solid red*/;
         }
 
-        header h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-        }
+            header h1 {
+                font-size: 3rem;
+                margin-bottom: 10px;
+            }
 
-        header p {
-            font-size: 1.2rem;
-            color: #00A88F;
-        }
+            header p {
+                font-size: 1.2rem;
+                color: #00A88F;
+            }
 
         .logo {
             width: 400px;
             max-width: 80%;
             height: auto;
             margin-bottom: 5px;
+          /*  border: 3px solid red;*/
         }
 
         section {
@@ -62,10 +68,10 @@
             box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
 
-        .card h3 {
-            margin-top: 0;
-            color: #1d4ed8;
-        }
+            .card h3 {
+                margin-top: 0;
+                color: #1d4ed8;
+            }
 
         footer {
             background: #0f172a;
@@ -79,7 +85,7 @@
             border-radius: 10px;
             padding: 30px;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .btn {
@@ -92,33 +98,59 @@
             margin-top: 15px;
         }
 
-        .btn:hover {
-            background: #2563eb;
+            .btn:hover {
+                background: #2563eb;
+            }
+
+        nav {
+            background: #0A1633;
+            padding: 14px;
+            text-align: center;
         }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin: 0 20px;
+                font-weight: 600;
+            }
+
+                nav a:hover {
+                    color: #00B294;
+                }
     </style>
 </head>
 <body>
 
-<header>
+    <header>
 
-    <img src="Logo.jpg"
-         alt="TAG Analytics Logo"
-         class="logo">
+        <img src="Images/Logo.jpg"
+             alt="TAG Analytics Logo"
+             class="logo">
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="synthea_bi.html">Analytical Samples</a>
+            <a href="assessment.html">Request Assessment</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <section>
+            <h2>Data Architecture. Business Intelligence. Analytics Strategy.</h2>
+
+            <p>
+                Helping organizations transform data into trusted reporting,
+                scalable architectures, and actionable business insight.
+            </p>
+
+        </section>
+
+
+
+    </header>
 
 <section>
-    <h2>Data Architecture. Business Intelligence. Analytics Strategy.</h2>
-
-    <p>
-        Helping organizations transform data into trusted reporting,
-        scalable architectures, and actionable business insight.
-    </p>
-
-</section>
-
-</header>
-
-<section>
-    <h2>About</h2>
+  <h2>About</h2> 
     <p>
         TAG Analytics helps organizations transform data into actionable
         business intelligence through modern architecture, reporting, and
@@ -172,7 +204,7 @@
     </p>
 
     <a href="mailto:info@taganalytics.net" class="btn">
-        Contact TAG Analytics
+        Contact Us
     </a>
 </section>
 

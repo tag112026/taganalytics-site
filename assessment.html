@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment | TAG Analytics</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="images/favicon.png">
+
+    <style>
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            color: #1f2937;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: white;
+        }
+
+        .logo {
+            width: 400px;
+            height: auto;
+        }
+
+        h1 {
+            color: #0A3D69;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #0A3D69;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding-bottom: 0px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 10px 25px 25px 25px;
+            margin-bottom: 25px;
+            margin-top: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+
+            .card h2 {
+                margin-top: 0px;
+                margin-bottom: 15px;
+            }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+        }
+
+            .two-column .card {
+                text-align: center;
+            }
+
+        .semantic-model ul {
+            display: inline-block;
+            text-align: left;
+        }
+
+        .dimension-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .architecture {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            text-align: center;
+            font-weight: bold;
+        }
+
+            .architecture div {
+                background: #eef4f8;
+                padding: 15px;
+                border-radius: 8px;
+                min-width: 140px;
+            }
+
+        .report-placeholder {
+            border: 3px dashed #00B294;
+            border-radius: 10px;
+            background: white;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00B294;
+            font-size: 1.2rem;
+        }
+
+        .video-links a {
+            display: block;
+            text-decoration: none;
+            color: #0A3D69;
+            margin-bottom: 10px;
+        }
+
+            .video-links a:hover {
+                color: #00B294;
+            }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 15px;
+        }
+
+        .kpi-card {
+            background: #eef4f8;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2px;
+        }
+
+        .home-link {
+            color: #00B294;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #0A3D69;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background: #00B294;
+            }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            box-sizing: border-box;
+            resize: none;
+        }
+
+        .submit-container {
+            text-align: center;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 70%;
+            max-width: 500px;
+        }
+
+
+
+        nav {
+            background: #0A1633;
+            padding: 14px;
+            text-align: center;
+        }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin: 0 20px;
+                font-weight: 600;
+            }
+
+                nav a:hover {
+                    color: #00B294;
+                }
+
+    </style>
+
+
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="Images/Logo.jpg"
+             alt="TAG Analytics Logo"
+             class="logo">
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="synthea_bi.html">Analytical Samples</a>
+            <a href="assessment.html">Request Assessment</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <h1>Analytics Assessment</h1>
+
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+
+            <form>
+
+                <label>Name *</label><br>
+                <input type="text"
+                       name="name"
+                       required><br><br>
+
+                <label>Email *</label><br>
+                <input type="email"
+                       name="email"
+                       required><br><br>
+
+                <label>Company</label><br>
+                <input type="text"
+                       name="company"
+                       placeholder="optional"><br><br>
+
+                <label>Phone Number</label><br>
+
+                <input type="tel"
+                       name="phone"
+                       placeholder="optional">
+
+                <br><br>
+
+                <label>Project Type *</label><br>
+
+                <select name="projectType" required>
+
+                    <option value="">Select a Service</option>
+
+                    <option>Power BI Development</option>
+
+                    <option>Microsoft Fabric</option>
+
+                    <option>SQL Server & ETL</option>
+
+                    <option>Data Architecture</option>
+
+                    <option>Data Warehouse Modernization</option>
+
+                    <option>Analytics Strategy</option>
+
+                    <option>Fractional Architect Services</option>
+
+                </select>
+
+                <br><br>
+
+                <label>Tell Us About Your Project *</label><br>
+
+                <textarea name="description"
+                          rows="8"
+                          required></textarea>
+
+                <br><br>
+
+                <h3>Current Environment</h3>
+
+                <label>
+                    <input type="checkbox" name="environment" value="SQL Server">
+                    SQL Server
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="SSIS, SSRS, SSAS">
+                    SSIS, SSRS, SSAS
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="Power BI">
+                    Power BI
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="Microsoft Fabric">
+                    Microsoft Fabric
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="Snowflake">
+                    Snowflake
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="Databricks">
+                    Databricks
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="Excel">
+                    Excel
+                </label><br>
+
+                <label>
+                    <input type="checkbox" name="environment" value="Sharepoint">
+                    Sharepoint
+                </label><br>
+
+                <label>
+                    <input type="checkbox"
+                           id="otherCheckbox">
+                    Other
+                </label>
+
+                <div id="otherEnvironmentContainer"
+                     style="display:none; margin-top:10px;">
+
+                    <label>
+                        Please Specify
+                    </label>
+
+                    <input type="text"
+                           id="otherEnvironment">
+
+                </div>
+
+                <br><br>
+
+                <h3>Estimated Timeline</h3>
+
+                <label>
+                    <input type="radio"
+                           name="timeline"
+                           value="Immediate"
+                           required>
+                    Immediate
+                </label><br>
+
+                <label>
+                    <input type="radio"
+                           name="timeline"
+                           value="30 Days">
+                    30 Days
+                </label><br>
+
+                <label>
+                    <input type="radio"
+                           name="timeline"
+                           value="90 Days">
+                    90 Days
+                </label><br>
+
+                <label>
+                    <input type="radio"
+                           name="timeline"
+                           value="Future Planning">
+                    Future Planning
+                </label>
+
+                <br><br><br>
+
+                <div class="submit-container">
+
+                    <button type="submit" class="btn">
+                        Send Request
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 TAG Analytics</p>
+    </footer>
+
+    <script>
+
+document.getElementById("otherCheckbox")
+    .addEventListener("change", function () {
+
+        const container =
+            document.getElementById("otherEnvironmentContainer");
+
+        if (this.checked) {
+
+            container.style.display = "block";
+
+        } else {
+
+            container.style.display = "none";
+
+        }
+
+    });
+
+    </script>
+
+</body>
+
+</html>
