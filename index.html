@@ -7,52 +7,17 @@
 
     <link rel="icon"
           type="image/png"
-          href="Images/favicon.png">
+          href="images/favicon.png">
+
+    <link rel="stylesheet"
+          href="css/site.css">
 
     <style>
-        body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            margin: 0;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8fafc;
-        }
-
-        header {
-            background: white;
-            text-align: center;
-            padding: 25px;
-            /*border: 3px solid red*/;
-        }
-
-            header h1 {
-                font-size: 3rem;
-                margin-bottom: 10px;
-            }
-
-            header p {
-                font-size: 1.2rem;
-                color: #00A88F;
-            }
-
-        .logo {
-            width: 400px;
-            max-width: 80%;
-            height: auto;
-            margin-bottom: 5px;
-          /*  border: 3px solid red;*/
-        }
-
         section {
             max-width: 1000px;
             margin: auto;
             padding: 20px 20px;
             /*border: 3px solid blue*/;
-        }
-
-        h2 {
-            color: #0f172a;
-            margin-bottom: 10px;
         }
 
         .services {
@@ -61,77 +26,23 @@
             gap: 20px;
         }
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-        }
-
-            .card h3 {
-                margin-top: 0;
-                color: #1d4ed8;
-            }
-
-        footer {
-            background: #0f172a;
-            color: white;
-            text-align: center;
-            padding: 2px;
-        }
-
-        .cta {
-            background: #e0f2fe;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #1d4ed8;
-            color: white;
-            padding: 12px 22px;
-            text-decoration: none;
-            border-radius: 6px;
-            margin-top: 15px;
-        }
-
-            .btn:hover {
-                background: #2563eb;
-            }
-
-        nav {
-            background: #0A1633;
-            padding: 14px;
-            text-align: center;
-        }
-
-            nav a {
-                color: white;
-                text-decoration: none;
-                margin: 0 20px;
-                font-weight: 600;
-            }
-
-                nav a:hover {
-                    color: #00B294;
-                }
     </style>
 </head>
 <body>
 
     <header>
 
-        <img src="Images/logo.jpg"
-             alt="TAG Analytics Logo"
-             class="logo">
+        <a href="index.html">
+
+            <img src="images/logo.jpg"
+                 alt="TAG Analytics Logo"
+                 class="logo">
+        </a>
 
         <nav>
-            <a href="index.html">Home</a>
-            <a href="synthea_bi.html">Analytical Samples</a>
-            <a href="assessment.html">Request Assessment</a>
+            <a href="index.html" class="active">Home</a>
+            <a href="demos.html">Demos</a>
+            <a href="contact.html">Contact us</a>
             <a href="about.html">About</a>
         </nav>
 
@@ -144,8 +55,6 @@
             </p>
 
         </section>
-
-
 
     </header>
 
@@ -179,18 +88,44 @@
         <div class="card">
             <h3>Power BI Solutions</h3>
             <p>
-                Executive dashboards, KPI frameworks, DAX optimization,
-                and reporting strategy.
+                Executive dashboards, KPI frameworks,  DAX optimization,
+                reporting strategy & migrations.
             </p>
         </div>
 
         <div class="card">
-            <h3>Microsoft Fabric</h3>
+            <h3>Microsoft Fabric (Cloud)</h3>
             <p>
                 Lakehouse, Warehouse, OneLake, and end-to-end analytics
                 platform guidance.
             </p>
         </div>
+
+        <div class="card">
+            <h3>SQL Server (On-Premises)</h3>
+            <p>
+                OLAP Database architecture, Data Warehousing, ETL development,
+                performance optimization, and Business Intelligence solutions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Azure & Data Modernization</h3>
+            <p>
+                Modernize legacy SQL Server and SSIS
+                environments with Azure, Microsoft Fabric,
+                and scalable data architectures.
+            </p>
+        </div>
+        
+        <div class="card">
+            <h3>Analytics Strategy & Consulting</h3>
+            <p>
+                Technology assessments, analytics roadmaps,
+                cost optimization, and Business Intelligence
+                strategy.
+            </p>
+</div>
 
     </div>
 </section>
@@ -203,7 +138,7 @@
         or building an analytics roadmap, TAG Analytics can help.
     </p>
 
-    <a href="mailto:info@taganalytics.net" class="btn">
+    <a href="contact.html" class="btn">
         Contact Us
     </a>
 </section>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synthea BI | TAG Analytics</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="images/favicon.png">
+
+    <link rel="stylesheet"
+          href="css/site.css">
+
+</head>
+ 
+<body>
+
+    <header>
+
+        <a href="index.html">
+
+            <img src="images/logo.jpg"
+                 alt="TAG Analytics Logo"
+                 class="logo">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="demos.html" class="active">Demos</a>
+            <a href="contact.html">Contact us</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <h1>Synthea Healthcare Analytics</h1>
+
+    </header>
+<br>
+    <div class="container">
+
+        <div class="demo-card">
+
+            <h2>Business Challenge</h2>
+
+            <p>
+                Healthcare organizations require visibility into patient
+                populations, chronic conditions, healthcare utilization,
+                provider performance, and operational efficiency.
+            </p>
+
+            <p>
+                This solution uses synthetic Synthea healthcare data to demonstrate modern business intelligence,
+                semantic modeling, and analytics architecture.
+            </p>
+
+        </div>
+
+        <div class="demo-card" id="interactive-report">
+
+
+            <iframe title="Synthea Metrics"
+                    width="1140"; 
+                    height="541.25"
+                    src="https://app.powerbi.com/view?r=eyJrIjoiM2E4YmE0MDktNDdkYS00MzhiLTg1ZTEtM2ZiYTUwYTdlZmY4IiwidCI6IjcyN2NmODI4LWE2N2YtNDY2Zi04YmJmLWQ2ZWU5OTM0NWY0ZiJ9"
+                    frameborder="0"
+                    allowFullScreen="true">
+            </iframe>
+        </div>
+
+        <div class="demo-card">
+
+            <h2>Architecture Flow</h2>
+
+            <div class="architecture">
+                <div class="active" onclick="loadArchitecture('synthea')">
+                    Synthea Project
+                </div>
+
+                <div onclick="loadArchitecture('csv')">
+                    CSV Files
+                </div>
+
+                <div onclick="loadArchitecture('powerquery')">
+                    Power Query (M)
+                </div>
+
+                <div onclick="loadArchitecture('semantic')">
+                    Semantic Model
+                </div>
+
+                <div onclick="loadArchitecture('powerbi')">
+                    Power BI
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <iframe id="architectureViewer"
+                    src="architecture/synthea-project.html"
+                    class="architecture-viewer">
+            </iframe>
+
+        </div>
+
+
+    </div>
+
+    <footer>
+        <p>© 2026 TAG Analytics</p>
+    </footer>
+
+    <script>
+
+        function loadArchitecture(page) {
+
+            // remove active state from all buttons
+            document
+                .querySelectorAll('.architecture div')
+                .forEach(button => {
+                    button.classList.remove('active');
+                });
+
+            // add active state to clicked button
+            event.currentTarget.classList.add('active');
+
+            const viewer =
+                document.getElementById('architectureViewer');
+
+            switch (page) {
+
+                case 'synthea':
+                    viewer.src = 'architecture/synthea-project.html';
+                    break;
+
+                case 'csv':
+                    viewer.src = 'architecture/synthea-csv.html';
+                    break;
+
+                case 'powerquery':
+                    viewer.src = 'architecture/synthea-power-query.html';
+                    break;
+
+                case 'semantic':
+                    viewer.src = 'architecture/synthea-semantic-model.html';
+                    break;
+
+                case 'powerbi':
+
+                    document
+                        .getElementById('interactive-report')
+                        .scrollIntoView({
+                            behavior: 'smooth'
+                        });
+
+                    break;
+            }
+        }
+
+    </script>
+
+
+</body>
+
+</html>

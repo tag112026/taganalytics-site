@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supply Chain | TAG Analytics</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="images/favicon.png">
+
+    <link rel="stylesheet"
+          href="css/site.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html">
+
+            <img src="images/logo.jpg"
+                 alt="TAG Analytics Logo"
+                 class="logo">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="demos.html" class="active">Demos</a>
+            <a href="contact.html">Contact us</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <h1>Supply Chain Operations</h1>
+
+    </header>
+        <br>
+    <div class="container">
+
+        <div class="demo-card">
+
+            <h2>Business Challenge</h2>
+
+<p>
+  Modern supply chains depend on the coordination of suppliers,
+  inventory, manufacturing, and customer fulfillment. When these
+  processes operate in isolation, organizations struggle to identify
+  disruptions, understand their downstream consequences, and
+  protect customer delivery commitments.
+</p>
+
+<p>
+  This synthetic supply-chain analytics demonstration illustrates
+  how integrated data can reveal the relationship between supplier
+  delays, inventory shortages, production inefficiencies, and
+  customer delivery performance. Built using Python, Power BI,
+  and Tabular Editor, the solution features a nine-table
+  constellation model, 26 DAX measures, and interactive reporting
+  that connects operational performance with financial exposure.
+</p>
+      </div>
+            <div class="demo-card" id="interactive-report">
+   
+                <iframe title="Supply Chain Metrics"
+                        width="1140"
+                        height="541.25"
+                        src="https://app.powerbi.com/view?r=eyJrIjoiMWQyNTI5ZDgtYmQ2Yy00N2Y4LTgxMzQtMjgzODdiNDBmYmZiIiwidCI6IjcyN2NmODI4LWE2N2YtNDY2Zi04YmJmLWQ2ZWU5OTM0NWY0ZiJ9"
+                        frameborder="0"
+                        allowFullScreen="true">
+                </iframe>
+            </div>
+
+            <div class="demo-card">
+
+                <h2>Architecture Flow</h2>
+
+                <div class="architecture">
+                    <div class="active" onclick="loadArchitecture('python')">
+                        Synthesize Data with Python
+                    </div>
+
+                    <div onclick="loadArchitecture('csv')">
+                        CSV Files
+                    </div>
+
+                    <div onclick="loadArchitecture('powerquery')">
+                        Power Query (M)
+                    </div>
+
+                    <div onclick="loadArchitecture('semantic')">
+                        Semantic Model
+                    </div>
+
+                    <div onclick="loadArchitecture('powerbi')">
+                        Power BI
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <iframe id="architectureViewer"
+                        src="architecture/supply-chain-python.html"
+                        class="architecture-viewer">
+                </iframe>
+
+            </div>
+
+
+        </div>
+
+    <footer>
+        <p>© 2026 TAG Analytics</p>
+    </footer>
+
+    <script>
+
+        function loadArchitecture(page) {
+
+            // remove active state from all buttons
+            document
+                .querySelectorAll('.architecture div')
+                .forEach(button => {
+                    button.classList.remove('active');
+                });
+
+            // add active state to clicked button
+            event.currentTarget.classList.add('active');
+
+            const viewer =
+                document.getElementById('architectureViewer');
+
+            switch (page) {
+
+                case 'python':
+                    viewer.src = 'architecture/supply-chain-python.html';
+                    break;
+
+                case 'csv':
+                    viewer.src = 'architecture/supply-chain-csv.html';
+                    break;
+
+                case 'powerquery':
+                    viewer.src = 'architecture/supply-chain-power-query.html';
+                    break;
+
+                case 'semantic':
+                    viewer.src = 'architecture/supply-chain-semantic-model.html';
+                    break;
+
+                case 'powerbi':
+
+                    document
+                        .getElementById('interactive-report')
+                        .scrollIntoView({
+                            behavior: 'smooth'
+                        });
+
+                    break;
+            }
+        }
+
+    </script>
+
+
+</body>
+
+</html>
