@@ -3,6 +3,13 @@
 
 <head>
 
+<!-- Cloudflare Turnstile -->
+<script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -67,7 +74,9 @@
 
         <div class="demo-card">
 
-            <form>
+            <form
+    action="https://taganalytics-contact-api.tom-galindo.workers.dev/contact"
+    method="POST">
 
                 <label>Name</label><br>
                 <input type="text"
@@ -220,6 +229,12 @@
                 <br><br><br>
 
                 <div class="submit-container">
+
+                    <!-- Cloudflare Turnstile -->
+<div
+    class="cf-turnstile"
+    data-sitekey="0x4AAAAAAG_PHUGabxPhadB3">
+</div>
 
                     <button type="submit" class="btn">
                         Send Request
