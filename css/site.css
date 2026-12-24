@@ -36,28 +36,68 @@ footer {
     text-align: center;
     padding: 2px;
 }
+/* ========================================
+  NAVIGATION BAR
+   ======================================== */
+
 nav {
     background: #0A1633;
-    padding: 14px;
+    padding: 0 14px;
     text-align: center;
 }
 
-    nav a {
-        color: white;
-        text-decoration: none;
-        margin: 0 20px;
-        font-weight: 600;
-    }
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
 
-        nav a:hover {
-            color: #00B294;
-        }
+/* Hover effect */
+nav a:hover {
+    background-color: #00B294;
+    color: white;
+}
 
-        nav a.active {
-            color: #00B294;
-            border-bottom: 2px solid #00B294;
-            padding-bottom: 3px;
-        }
+/* Active page */
+nav a.active {
+    background-color: #00B294;
+    color: white;
+    font-weight: 700;
+    border-bottom: none;
+}
+
+/* Keyboard navigation */
+nav a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -4px;
+}
+
+/* ========================================
+   POWER BI RESPONSIVE VIEWER
+   ======================================== */
+
+/* Desktop */
+.powerbi-desktop {
+    display: block;
+}
+
+.powerbi-desktop iframe {
+    width: 100%;
+    height: 650px;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Hide mobile launcher on desktop */
+.powerbi-mobile {
+    display: none;
+}
+
+
 
 
 .card {
@@ -221,11 +261,15 @@ nav {
             font-size: 1.2rem;
 }
 
+/* =============================================================================================================================================
+   MOBILE LAYOUTS
+   ============================================================================================================================================= */
+
 
 @media (max-width: 768px) {
 
     .logo {
-        width: 250px;
+        width: 350px;
     }
 
     .container {
@@ -248,9 +292,136 @@ nav {
         width: 100%;
         max-width: 100%;
     }
-
+/*
     iframe {
         width: 100%;
         height: 600px;
     }
+*/
+    iframe[src*="powerbi.com"] {
+        display: block;
+        width: 100%;
+        height: 350px;
+        max-width: 100%;
+        border: none;
+        border-radius: 8px;
+    }
+}
+
+
+/* ==================================================
+   MOBILE DEMO TABLE - STACKED CARDS 12-23-26
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .demo-table,
+    .demo-table tbody,
+    .demo-table tr,
+    .demo-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Visually hide desktop column headings */
+    .demo-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    /* Each report becomes a card */
+    .demo-table tbody tr {
+        margin-bottom: 18px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* Label/value layout */
+    .demo-table td {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+        overflow-wrap: anywhere;
+    }
+
+    .demo-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #0A1633;
+    }
+
+/* Report title header */
+.demo-table td:first-child {
+    display: block;
+    background: #F1F5F9;
+    text-align: center;
+    font-weight: 700;
+    }
+
+    .demo-table td:first-child::before {
+        display: none;
+    }
+
+/* Classic hyperlink styling */
+.demo-table td:first-child a {
+    color: #0000EE;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Hover */
+.demo-table td:first-child a:hover {
+    color: #0000AA;
+    text-decoration: underline;
+}
+
+    .demo-table td:last-child {
+        border-bottom: none;
+    }
+
+.powerbi-desktop {
+        display: none;
+    }
+
+    .powerbi-mobile {
+        display: block;
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+    .powerbi-launch {
+        display: inline-block;
+        background: #00B294;
+        color: white;
+        padding: 14px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .powerbi-launch:hover {
+        background: #008F78;
+        color: white;
+    }
+
+    .powerbi-hint {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-top: 15px;
+    }
+
 }
