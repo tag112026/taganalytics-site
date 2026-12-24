@@ -261,6 +261,27 @@ nav a:focus-visible {
             font-size: 1.2rem;
 }
 
+
+/* ========================================
+   ABOUT PAGE PORTRAIT
+   ======================================== */
+
+.about-photo {
+    float: right;
+    width: 160px;
+    max-width: 35%;
+    height: auto;
+    margin: 0 0 20px 30px;
+    border-radius: 12px;
+    border: 2px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.thankyou-container {
+    max-width: 600px;
+    margin: 1px 10px;
+}
+
 /* =============================================================================================================================================
    MOBILE LAYOUTS
    ============================================================================================================================================= */
@@ -422,6 +443,14 @@ nav a:focus-visible {
         font-size: 0.9rem;
         color: #64748b;
         margin-top: 15px;
+    }
+
+    .about-photo {
+        float: none;
+        display: block;
+        width: 140px;
+        max-width: 80%;
+        margin: 0 auto 25px;
     }
 
 }
