@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Traffic | TAG Analytics</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="images/favicon.png">
+
+    <link rel="stylesheet"
+          href="css/site.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html">
+
+            <img src="images/logo.jpg"
+                 alt="TAG Analytics Logo"
+                 class="logo">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="demos.html" class="active">Demos</a>
+            <a href="contact.html">Contact us</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <h1>Website Traffic Analytics</h1>
+
+    </header>
+        <br>
+    <div class="container">
+
+        <div class="demo-card">
+
+            <h2>Business Challenge</h2>
+
+<p>
+Website traffic reporting required a repetitive manual process: logging into the service provider's 
+portal, configuring analytics parameters, exporting CSV files, and replacing outdated data. 
+Reporting was spread across multiple Excel worksheets, making analysis and navigation cumbersome.
+</p>
+
+            <h2>Solution & Achievements</h2>
+
+<p>
+TAG Analytics replaced this workflow with a Python-powered API integration, 
+SQL Server data pipeline, and interactive Power BI dashboard. Multiple Excel reports were 
+consolidated into a single page with dynamic filtering and richer visualizations. 
+Data extraction and processing are automated, eliminating manual CSV exports and preparing 
+refreshed data for reporting.
+</p>
+      </div>
+            <div class="demo-card" id="interactive-report">
+   
+ <!-- Desktop Power BI Viewer -->
+<div class="powerbi-desktop">
+
+    <iframe
+        title="Website Traffic"
+        src="https://app.powerbi.com/view?r=eyJrIjoiMGE1MjhiYzQtMDY5OS00Yzk4LWJkZjMtN2IwMjE3NTQ4MzYyIiwidCI6IjcyN2NmODI4LWE2N2YtNDY2Zi04YmJmLWQ2ZWU5OTM0NWY0ZiJ9"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+<!-- Mobile Power BI Viewer -->
+<div class="powerbi-mobile">
+
+    <p>
+        Explore the interactive website traffic analytics dashboard.
+    </p>
+
+    <a
+        href="https://app.powerbi.com/view?r=eyJrIjoiMGE1MjhiYzQtMDY5OS00Yzk4LWJkZjMtN2IwMjE3NTQ4MzYyIiwidCI6IjcyN2NmODI4LWE2N2YtNDY2Zi04YmJmLWQ2ZWU5OTM0NWY0ZiJ9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="powerbi-launch">
+
+        Open Interactive Dashboard ↗
+
+    </a>
+
+    <p class="powerbi-hint">
+        For the best experience, rotate your phone to landscape.
+    </p>
+            </div>
+
+            <div class="demo-card">
+
+                <h2>Architecture Flow</h2>
+
+                <div class="architecture">
+                    <div class="active" onclick="loadArchitecture('api')">
+                        Web Host API
+                    </div>
+
+                    <div onclick="loadArchitecture('etl')">
+                        Python ETL Script
+                    </div>
+
+                    <div onclick="loadArchitecture('sql')">
+                        SQL Server Warehouse
+                    </div>
+
+                    <div onclick="loadArchitecture('m')">
+                        Power Query (M)
+                    </div>
+
+                    <div onclick="loadArchitecture('powerbi')">
+                        Power BI
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <iframe id="architectureViewer"
+                        src="architecture/web-traffic-api.html"
+                        class="architecture-viewer">
+                </iframe>
+
+            </div>
+
+
+        </div>
+
+    <footer>
+        <p>© 2026 TAG Analytics</p>
+    </footer>
+
+    <script>
+
+        function loadArchitecture(page) {
+
+            // remove active state from all buttons
+            document
+                .querySelectorAll('.architecture div')
+                .forEach(button => {
+                    button.classList.remove('active');
+                });
+
+            // add active state to clicked button
+            event.currentTarget.classList.add('active');
+
+            const viewer =
+                document.getElementById('architectureViewer');
+
+            switch (page) {
+
+                case 'api':
+                    viewer.src = 'architecture/web-traffic-api.html';
+                    break;
+
+                case 'etl':
+                    viewer.src = 'architecture/web-traffic-etl.html';
+                    break;
+
+                case 'sql':
+                    viewer.src = 'architecture/web-traffic-sql.html';
+                    break;
+
+                case 'm':
+                    viewer.src = 'architecture/web-traffic-m.html';
+                    break;
+
+                case 'powerbi':
+
+                    document
+                        .getElementById('interactive-report')
+                        .scrollIntoView({
+                            behavior: 'smooth'
+                        });
+
+                    break;
+            }
+        }
+
+    </script>
+
+
+</body>
+
+</html>
