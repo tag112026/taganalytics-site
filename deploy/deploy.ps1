@@ -2,5 +2,5 @@
 
 git status
 git add -A
-git commit -m "Enhanced experience for mobile users.  Pre-release of Blog pages.  Nav menu keeps Blog closed for now"
+git commit -m "Main purpose is contact page releasing first name and last name instead of full name.  Other minor updates across the board"
 git push origin main

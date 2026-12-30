@@ -104,7 +104,7 @@
 
                 <div class="architecture">
                     <div class="active" onclick="loadArchitecture('python')">
-                        Python Data Synthesize
+                        Python Synthesize Data
                     </div>
 
                     <div onclick="loadArchitecture('csv')">
@@ -122,6 +122,11 @@
                     <div onclick="loadArchitecture('powerbi')">
                         Power BI
                     </div>
+
+                    <div onclick="loadArchitecture('ai')">
+                        AI Visuals
+                    </div>
+
                 </div>
 
             </div>
@@ -176,6 +181,10 @@
 
                 case 'semantic':
                     viewer.src = 'architecture/supply-chain-semantic-model.html';
+                    break;
+
+                case 'ai':
+                    viewer.src = 'architecture/supply-chain-ai.html';
                     break;
 
                 case 'powerbi':

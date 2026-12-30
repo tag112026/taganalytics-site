@@ -2,14 +2,6 @@
 <html lang="en">
 
 <head>
-
-<!-- Cloudflare Turnstile -->
-<script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    async
-    defer>
-</script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -22,29 +14,142 @@
     <link rel="stylesheet"
           href="css/site.css">
 
+    <!-- Cloudflare Turnstile -->
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer>
+    </script>
+
     <style>
 
-        textarea {
+        /* ========================================
+           CONTACT FORM STYLING
+           ======================================== */
+
+        .contact-form label.field-label,
+        .contact-form legend.field-label {
+            display: block;
+            font-weight: 700;
+            color: #0A1633;
+            margin-bottom: 8px;
+        }
+
+        .contact-form .form-field {
+            margin-bottom: 24px;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"] {
+            width: 70%;
+            max-width: 500px;
+            box-sizing: border-box;
+            padding: 8px;
+        }
+
+        .contact-form select {
+            max-width: 100%;
+            padding: 5px;
+        }
+
+        .contact-form textarea {
             width: 100%;
             min-height: 150px;
             padding: 12px;
             border: 1px solid #d1d5db;
             border-radius: 6px;
             box-sizing: border-box;
-            resize: none;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 1rem;
         }
 
-        .submit-container {
-            text-align: center;
-        }
+        /* ========================================
+           FIRST AND LAST NAME
+           ======================================== */
 
-        input[type="text"],
-        input[type="email"] {
-            width: 70%;
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
             max-width: 500px;
         }
 
+        .name-row input[type="text"] {
+            width: 100%;
+            max-width: none;
+        }
 
+        /* ========================================
+           TIMELINE OPTIONS
+           ======================================== */
+
+        .timeline-group {
+            border: none;
+            padding: 0;
+            margin: 0 0 30px;
+            min-width: 0;
+        }
+
+        .timeline-group legend {
+            padding: 0;
+        }
+
+        .timeline-option {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .timeline-option input {
+            margin-right: 8px;
+        }
+
+        /* ========================================
+           SUBMIT AREA
+           ======================================== */
+
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .turnstile-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        /* ========================================
+           MOBILE RESPONSIVENESS
+           ======================================== */
+
+        @media (max-width: 768px) {
+
+            .name-row {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .contact-form input[type="text"],
+            .contact-form input[type="email"],
+            .contact-form input[type="tel"],
+            .contact-form select {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+
+            .contact-form textarea {
+                min-height: 140px;
+            }
+
+            .contact-form .form-field {
+                margin-bottom: 20px;
+            }
+
+        }
 
     </style>
 
@@ -52,13 +157,19 @@
 
 <body>
 
+    <!-- ========================================
+         HEADER
+         ======================================== -->
+
     <header>
 
         <a href="index.html">
 
-            <img src="images/logo.jpg"
-                 alt="TAG Analytics Logo"
-                 class="logo">
+            <img
+                src="images/logo.jpg"
+                alt="TAG Analytics Logo"
+                class="logo">
+
         </a>
 
         <nav>
@@ -70,207 +181,304 @@
 
     </header>
 
-    <div class="form-container">
+
+    <!-- ========================================
+         CONTACT FORM
+         ======================================== -->
+
+    <main class="form-container">
 
         <div class="demo-card">
 
             <form
-    action="https://taganalytics-contact-api.tom-galindo.workers.dev/contact"
-    method="POST">
+                class="contact-form"
+                action="https://taganalytics-contact-api.tom-galindo.workers.dev/contact"
+                method="POST">
 
-                <label>Name</label><br>
-                <input type="text"
-                       name="name"
-                       required><br><br>
+                <!-- FIRST AND LAST NAME -->
 
-                <label>Email</label><br>
-                <input type="email"
-                       name="email"
-                       required><br><br>
+                <div class="form-field">
 
-                <label>Company</label><br>
-                <input type="text"
-                       name="company"
-                       required><br><br>
+                    <div class="name-row">
 
-                <label>Phone Number</label><br>
+                        <div>
 
-                <input type="tel"
-                       name="phone"
-                       required>
+                            <label
+                                for="firstName"
+                                class="field-label">
+                                First Name *
+                            </label>
 
-                <br><br>
+                            <input
+                                type="text"
+                                id="firstName"
+                                name="firstName"
+                                autocomplete="given-name"
+                                maxlength="100"
+                                required>
 
-                <label>Project Type</label><br>
+                        </div>
 
-                <select name="projectType" required>
+                        <div>
 
-                    <option value="">Select a Service</option>
+                            <label
+                                for="lastName"
+                                class="field-label">
+                                Last Name *
+                            </label>
 
-                    <option>Power BI Development</option>
+                            <input
+                                type="text"
+                                id="lastName"
+                                name="lastName"
+                                autocomplete="family-name"
+                                maxlength="100"
+                                required>
 
-                    <option>Microsoft Fabric</option>
+                        </div>
 
-                    <option>SQL Server & ETL</option>
-
-                    <option>Data Architecture</option>
-
-                    <option>Data Warehouse Modernization</option>
-
-                    <option>Analytics Strategy</option>
-
-                    <option>Fractional Architect Services</option>
-
-                </select>
-
-                <br><br>
-
-                <label>Tell Us About Your Project *</label><br>
-
-                <textarea name="description"
-                          rows="8"
-                          required></textarea>
-
-                <br><br>
-<!--
-                <h3>Current Environment</h3>
-
-                <label>
-                    <input type="checkbox" name="environment" value="SQL Server">
-                    SQL Server
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="SSIS, SSRS, SSAS">
-                    SSIS, SSRS, SSAS
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="Power BI">
-                    Power BI
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="Microsoft Fabric">
-                    Microsoft Fabric
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="Snowflake">
-                    Snowflake
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="Databricks">
-                    Databricks
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="Excel">
-                    Excel
-                </label><br>
-
-                <label>
-                    <input type="checkbox" name="environment" value="Sharepoint">
-                    Sharepoint
-                </label><br>
-
-                <label>
-                    <input type="checkbox"
-                           id="otherCheckbox">
-                    Other
-                </label>
-
-                <div id="otherEnvironmentContainer"
-                     style="display:none; margin-top:10px;">
-
-                    <label>
-                        Please Specify
-                    </label>
-
-                    <input type="text"
-                           id="otherEnvironment">
+                    </div>
 
                 </div>
 
-                <br><br>
--->
-                <h3>Estimated Timeline</h3>
 
-                <label>
-                    <input type="radio"
-                           name="timeline"
-                           value="Immediate"
-                           required>
-                    Immediate
-                </label><br>
+                <!-- EMAIL -->
 
-                <label>
-                    <input type="radio"
-                           name="timeline"
-                           value="30 Days">
-                    30 Days
-                </label><br>
+                <div class="form-field">
 
-                <label>
-                    <input type="radio"
-                           name="timeline"
-                           value="90 Days">
-                    90 Days
-                </label><br>
+                    <label
+                        for="email"
+                        class="field-label">
+                        Email *
+                    </label>
 
-                <label>
-                    <input type="radio"
-                           name="timeline"
-                           value="Future Planning">
-                    Future Planning
-                </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required>
 
-                <br><br><br>
+                </div>
+
+
+                <!-- COMPANY -->
+
+                <div class="form-field">
+
+                    <label
+                        for="company"
+                        class="field-label">
+                        Company *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        autocomplete="organization"
+                        maxlength="150"
+                        required>
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+
+                <div class="form-field">
+
+                    <label
+                        for="phone"
+                        class="field-label">
+                        Phone Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        autocomplete="tel"
+                        maxlength="50"
+                        required>
+
+                </div>
+
+
+                <!-- PROJECT TYPE -->
+
+                <div class="form-field">
+
+                    <label
+                        for="projectType"
+                        class="field-label">
+                        Project Type *
+                    </label>
+
+                    <select
+                        id="projectType"
+                        name="projectType"
+                        required>
+
+                        <option value="">
+                            Select a Service
+                        </option>
+
+                        <option value="Power BI Development">
+                            Power BI Development
+                        </option>
+
+                        <option value="Microsoft Fabric">
+                            Microsoft Fabric
+                        </option>
+
+                        <option value="SQL Server & ETL">
+                            SQL Server & ETL
+                        </option>
+
+                        <option value="Data Architecture">
+                            Data Architecture
+                        </option>
+
+                        <option value="Data Warehouse Modernization">
+                            Data Warehouse Modernization
+                        </option>
+
+                        <option value="Analytics Strategy">
+                            Analytics Strategy
+                        </option>
+
+                        <option value="Business Analysis & Process Improvement">
+                            Business Analysis & Process Improvement
+                        </option>
+
+                        <option value="Fractional Architect Services">
+                            Fractional Architect Services
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PROJECT DESCRIPTION -->
+
+                <div class="form-field">
+
+                    <label
+                        for="description"
+                        class="field-label">
+                        Tell Us About Your Project *
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="8"
+                        maxlength="5000"
+                        required></textarea>
+
+                </div>
+
+
+                <!-- ESTIMATED TIMELINE -->
+
+                <fieldset class="timeline-group">
+
+                    <legend class="field-label">
+                        Estimated Timeline *
+                    </legend>
+
+                    <label class="timeline-option">
+
+                        <input
+                            type="radio"
+                            name="timeline"
+                            value="Immediate"
+                            required>
+
+                        Immediate
+
+                    </label>
+
+                    <label class="timeline-option">
+
+                        <input
+                            type="radio"
+                            name="timeline"
+                            value="30 Days">
+
+                        30 Days
+
+                    </label>
+
+                    <label class="timeline-option">
+
+                        <input
+                            type="radio"
+                            name="timeline"
+                            value="90 Days">
+
+                        90 Days
+
+                    </label>
+
+                    <label class="timeline-option">
+
+                        <input
+                            type="radio"
+                            name="timeline"
+                            value="Future Planning">
+
+                        Future Planning
+
+                    </label>
+
+                </fieldset>
+
+
+                <!-- ========================================
+                     CLOUDFLARE TURNSTILE
+                     ======================================== -->
 
                 <div class="submit-container">
 
-                    <!-- Cloudflare Turnstile -->
-<div
-    class="cf-turnstile"
-    data-sitekey="0x4AAAAAAG_PHUGabxPhadB3">
-</div>
+                    <div class="turnstile-container">
 
-                    <button type="submit" class="btn">
+                        <div
+                            class="cf-turnstile"
+                            data-sitekey="0x4AAAAAAG_PHUGabxPhadB3">
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn">
+
                         Send Request
+
                     </button>
 
                 </div>
 
             </form>
+
         </div>
-    </div>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
 
     <footer>
-        <p>© 2026 TAG Analytics</p>
+        <p>&copy; 2026 TAG Analytics</p>
     </footer>
-
-    <script>
-
-document.getElementById("otherCheckbox")
-    .addEventListener("change", function () {
-
-        const container =
-            document.getElementById("otherEnvironmentContainer");
-
-        if (this.checked) {
-
-            container.style.display = "block";
-
-        } else {
-
-            container.style.display = "none";
-
-        }
-
-    });
-
-    </script>
 
 </body>
 
