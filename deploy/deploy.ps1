@@ -2,5 +2,5 @@
 
 git status
 git add -A
-git commit -m "SSOT.png to ssot.png didn't overwrite."
+git commit -m "Google Tag Manager integration test"
 git push origin main

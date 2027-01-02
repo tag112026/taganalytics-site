@@ -15,6 +15,75 @@
 
     <link rel="stylesheet"
           href="css/site.css">
+
+    <!-- ========================================
+         ABOUT PAGE CUSTOM CSS
+         ======================================== -->
+
+    <style>
+
+        /* Microsoft Certification Card */
+
+        .cert-card {
+            margin-top: 24px;
+            padding: 24px 30px;
+        }
+
+        .cert-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .cert-badge {
+            width: 120px;
+            height: auto;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .cert-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .cert-details a {
+            color: #0563c1;
+            text-decoration: underline;
+        }
+
+        /* Mobile Certification Layout */
+
+        @media (max-width: 600px) {
+
+            .cert-card {
+                padding: 28px 20px;
+            }
+
+            .cert-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .cert-details {
+                align-items: center;
+                text-align: center;
+                width: 100%;
+            }
+
+            .cert-details strong {
+                line-height: 1.5;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -26,9 +95,11 @@
     <header>
 
         <a href="index.html">
+
             <img src="images/logo.jpg"
                  alt="TAG Analytics Logo"
                  class="logo">
+
         </a>
 
         <nav>
@@ -191,69 +262,49 @@
         </div>
 
 
-<!-- ========================================
-     MICROSOFT CERTIFICATION CARD
-     ======================================== -->
+        <!-- ========================================
+             MICROSOFT CERTIFICATION CARD
+             ======================================== -->
 
-<section class="demo-card"
-         style="
-            margin-top: 24px;
-            padding: 24px 30px;
-         ">
+        <section class="demo-card cert-card">
 
-    <div style="
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 30px;
-    ">
+            <div class="cert-content">
 
-        <!-- Microsoft Certification Badge -->
-        <img
-            src="images/msft-certified-associate.svg"
-            alt="Microsoft Certified Associate"
-            style="
-                width: 120px;
-                height: auto;
-                display: block;
-                flex-shrink: 0;
-            "
-        >
+                <!-- Microsoft Certification Badge -->
 
-        <!-- Certification Details -->
-        <div style="
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 12px;
-        ">
+                <img
+                    src="images/msft-certified-associate.svg"
+                    alt="Microsoft Certified Associate"
+                    class="cert-badge"
+                >
 
-            <strong>
-                Microsoft Certified: Power BI Data Analyst Associate
-            </strong>
 
-            <span>
-                Exam PL-300
-            </span>
+                <!-- Certification Details -->
 
-            <a
-                href="https://learn.microsoft.com/api/credentials/share/en-us/ThomasGalindo-9306/992DB35C351BC18E?sharingId=F306760062623213"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                    color: #0563c1;
-                    text-decoration: underline;
-                "
-            >
-                Verify Certification &rarr;
-            </a>
+                <div class="cert-details">
 
-        </div>
+                    <strong>
+                        Microsoft Certified:
+                        Power BI Data Analyst Associate
+                    </strong>
 
-    </div>
+                    <span>
+                        Exam PL-300
+                    </span>
 
-</section>
+                    <a
+                        href="https://learn.microsoft.com/api/credentials/share/en-us/ThomasGalindo-9306/992DB35C351BC18E?sharingId=F306760062623213"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Verify Certification &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
