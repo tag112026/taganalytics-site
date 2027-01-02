@@ -2,5 +2,5 @@
 
 git status
 git add -A
-git commit -m "Google Tag Manager integration release!"
+git commit -m "Mitigate duplicate counting of thank you page conversion"
 git push origin main

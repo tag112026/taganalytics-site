@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-    <!-- Google Ads sitewide tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18661381348"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -10,11 +9,29 @@
       gtag('js', new Date());
       gtag('config', 'AW-18661381348');
     </script>
-    <!-- Google Ads: Submit lead form conversion -->
+    <!-- Only report a conversion for a Worker-issued submission identifier.
+         Google Ads deduplicates repeated events with the same transaction_id. -->
     <script>
-      gtag('event', 'conversion', {'send_to': 'AW-18661381348/I7a0CLf-vtodEOSpuMJF'});
-    </script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('submission_id');
+        const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+        if (!id || !uuidPattern.test(id)) return;
 
+        const key = 'taganalytics-conversion-' + id;
+        try {
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, 'sent');
+        } catch (_) {
+          // Transaction ID still provides server-side deduplication.
+        }
+
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18661381348/I7a0CLf-vtodEOSpuMJF',
+          'transaction_id': id
+        });
+      })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
@@ -152,7 +169,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 TAG Analytics</p>
+        <p>&copy; 2027 TAG Analytics</p>
     </footer>
 
 </body>
